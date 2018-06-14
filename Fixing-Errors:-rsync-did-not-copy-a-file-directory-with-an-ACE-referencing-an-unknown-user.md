@@ -14,7 +14,7 @@ Removing the offending ACL entries is generally easiest by removing ALL ACL entr
 
 _**WARNING:** Be really careful with your usage of this command. The -R stands for recursive, so it will remove ACL entries from the supplied directory, and ALL files and directories within._
 
-##The more detailed technical explanation
+## The more detailed technical explanation
 
 Permissions in OS X are generally handled by Access Control Lists attached to each file. Rsync attempts to copy these ACLs when transferring files, but will fail when it cannot map an ACL entry to a user that is known by the current system/directory. This is what you will see in Counterpart:
 

@@ -1,4 +1,4 @@
-##The quick explanation
+## The quick explanation
 
 This problem generally occurs when directories or files exist on the source that have an ACL (permissions) entry for a user or group that no longer exists.
 
@@ -100,7 +100,7 @@ Running Counterpart again shows that rsync is now able to transfer the previousl
     Apr 14 17:27:54 Counterpart[90218]: Saved rsync stats to /Volumes/Clone/.me.jedda.counterpart.stats
     Apr 14 17:27:54 Counterpart[90218]: Counterpart exited with code 0.
 
-##A couple of suggestions to help you avoid this issue (and are just generally good practice anyway):
+## A couple of suggestions to help you avoid this issue (and are just generally good practice anyway):
 
 1. If you can avoid it, don't store your shared files with complex permissions on the boot drive of an OS X server. You are storing your important stuff on a good external RAID right?
 2. If you can, build your permission model on groups, and not users. Assigning read/write permissions to the "Sales" group rather than individual users makes life a lot easier and cleaner when John and Sue from Sales both quit.

@@ -55,10 +55,7 @@ The following command will find all files on your boot drive that have ACL entri
 
     find / -exec ls -lde {} \; | grep -E "[0-9]{1}: [0-9A-Z]{8}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{12}" -B 2
 
-	_**Note:** If you have a lot of ACL entries on offending files, you may need to increase
-the number supplied to the -B flag at the end of the command. This will change the number
-of lines of leading context in grep, meaning that you can actually see the offending file
-name when the list of ACL entries is longer than 2 lines._
+_**Note:** If you have a lot of ACL entries on offending files, you may need to increase the number supplied to the -B flag at the end of the command. This will change the number of lines of leading context in grep, meaning that you can actually see the offending file name when the list of ACL entries is longer than 2 lines._
 
 It works by VERY SLOWLY traversing through your files and directories, getting an output of their ACL entries, then searching that output for the format of a GUID. It's a super slow and frustrating process, but it eventually will get the job done.
 
@@ -81,7 +78,7 @@ Removing the offending ACL entries is generally easiest by removing ALL ACL entr
 
     sudo chmod -R -N /path/to/dir
 
-	_**WARNING:** Be really careful with your usage of this command. The -R stands for recursive, so it will remove ACL entries from the supplied directory, and ALL files and directories within._
+_**WARNING:** Be really careful with your usage of this command. The -R stands for recursive, so it will remove ACL entries from the supplied directory, and ALL files and directories within._
 
 In our Hulk Hogan example, we would use the following command to remove all ACL entries from the offending directory `/Shares/Test Share`:
 

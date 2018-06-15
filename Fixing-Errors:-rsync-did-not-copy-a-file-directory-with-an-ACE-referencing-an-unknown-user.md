@@ -55,7 +55,10 @@ The following command will find all files on your boot drive that have ACL entri
 
     find / -exec ls -lde {} \; | grep -E "[0-9]{1}: [0-9A-Z]{8}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{12}" -B 2
 
-	_**Note:** If you have a lot of ACL entries on offending files, you may need to increase the number supplied to the -B flag at the end of the command. This will change the number of lines of leading context in grep, meaning that you can actually see the offending file name when the list of ACL entries is longer than 2 lines._
+	_**Note:** If you have a lot of ACL entries on offending files, you may need to increase
+the number supplied to the -B flag at the end of the command. This will change the number
+of lines of leading context in grep, meaning that you can actually see the offending file
+name when the list of ACL entries is longer than 2 lines._
 
 It works by VERY SLOWLY traversing through your files and directories, getting an output of their ACL entries, then searching that output for the format of a GUID. It's a super slow and frustrating process, but it eventually will get the job done.
 

@@ -104,3 +104,38 @@ Running Counterpart again shows that rsync is now able to transfer the previousl
 
 1. If you can avoid it, don't store your shared files with complex permissions on the boot drive of an OS X server. You are storing your important stuff on a good external RAID right?
 2. If you can, build your permission model on groups, and not users. Assigning read/write permissions to the "Sales" group rather than individual users makes life a lot easier and cleaner when John and Sue from Sales both quit.
+
+## Script to remove GUID
+```bash
+#!/bin/bash
+
+_PATH="${1}"
+_SCRIPT_NAME="$(basename ${0})"
+_LOG_FILE="$(mktemp ~/${_SCRIPT_NAME}.XXXXX)" || exit 1
+
+if [ -z "${_PATH}" ]; then
+        printf "%s\n" "Please provide path as first argument"
+        exit 1
+fi
+
+find "${_PATH%/}" -print0 | while IFS= read -r -d $'\0' _LINE; do
+
+        _GUID_ACL_NRS=''
+
+        if grep -qc -E "[0-9A-Z]{8}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{12}" <(ls -alde "${_LINE}" | tail +2); then
+                ls -alde "${_LINE}" >> "${_LOG_FILE}"
+                _GUID_ACL_NRS+=$(grep -E "[0-9]{1}: [0-9A-Z]{8}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{4}-[0-9A-Z]{12}" <(ls -alde "${_LINE}") \
+                        | awk '{print $1}' \
+                        | tr -d ':')
+        fi
+
+        for _GUID_ACL_NR in ${_GUID_ACL_NRS}; do
+                printf "chmod -a# %s %s\n" "${_GUID_ACL_NR}" "${_LINE}" >> "${_LOG_FILE}"
+
+                # first test it and then activate it.
+#               chmod -a# "${_GUID_ACL_NR}" "${_LINE}"
+        done
+done
+
+mv "${_LOG_FILE}" "${_LOG_FILE}.log"
+```
